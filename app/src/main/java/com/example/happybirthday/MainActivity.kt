@@ -35,6 +35,7 @@ class MainActivity : ComponentActivity() {
                     GreetingText(
                         message = "Happy Birthday Esteban!",
                         from = "From Abel!",
+                        date = "27/12/2025",
                         modifier = Modifier.padding(15.dp))
                 }
             }
@@ -43,7 +44,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun GreetingText(message: String, from: String, modifier: Modifier = Modifier) {
+fun GreetingText(message: String, from: String, date: String, modifier: Modifier = Modifier) {
     Column(
         verticalArrangement = Arrangement.Center,
         modifier = modifier) {
@@ -62,6 +63,13 @@ fun GreetingText(message: String, from: String, modifier: Modifier = Modifier) {
                 .padding(16.dp)
                 .align(alignment = Alignment.End)
         )
+        Text(
+            text = date,
+            fontSize = 16.sp,
+            color = Color.DarkGray,
+            modifier = Modifier
+                .padding(16.dp)
+        )
     }
 }
 
@@ -71,6 +79,7 @@ fun GreetingText(message: String, from: String, modifier: Modifier = Modifier) {
 @Composable
 fun BirthdayCardPreview() {
     HappyBirthdayTheme {
-        GreetingText(message = "Happy Birthday Esteban!", from = "From Abel!")
+        GreetingText(message = "Happy Birthday Esteban!", from = "From Abel!",
+            date = "27/12/2025")
     }
 }
